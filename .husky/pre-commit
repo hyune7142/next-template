@@ -1,0 +1,3 @@
+#!/bin/sh
+# 스테이지된 파일만 린트 검사 (lint-staged)
+npx lint-staged

@@ -1,26 +1,209 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* --font-sans를 Pretendard로 연결한다.
+     shadcn이 @layer base에서 html { font-sans } 를 적용하므로
+     --font-sans만 재정의하면 전체 앱 기본 폰트가 Pretendard로 통일된다. */
+  --font-pretendard: var(--font-pretendard);
+  --font-heading: var(--font-pretendard);
+  --font-sans: var(--font-pretendard);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Brand — primary */
+  --color-primary-light: var(--primary-light);
+  --color-primary-shade: var(--primary-shade);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-selected: var(--primary-selected);
+  --color-primary-focus: var(--primary-focus);
+  --color-primary-focus-visible: var(--primary-focus-visible);
+  --color-primary-outlined-border: var(--primary-outlined-border);
+
+  /* Brand — secondary */
+  --color-secondary-light: var(--secondary-light);
+  --color-secondary-shade: var(--secondary-shade);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-selected: var(--secondary-selected);
+  --color-secondary-focus: var(--secondary-focus);
+  --color-secondary-focus-visible: var(--secondary-focus-visible);
+  --color-secondary-outlined-border: var(--secondary-outlined-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* ── 기본 레이아웃 ── */
+  --background: oklch(1 0 0); /* 페이지 전체 배경 */
+  --foreground: oklch(0.145 0 0); /* 기본 텍스트 */
+
+  /* ── 카드 / 팝오버 ── */
+  --card: oklch(1 0 0); /* 카드 배경 */
+  --card-foreground: oklch(0.145 0 0); /* 카드 텍스트 */
+  --popover: oklch(1 0 0); /* 드롭다운·팝오버 배경 */
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* ── 보조 색상 ── */
+  --muted: oklch(0.97 0 0); /* 비활성·서브 배경 */
+  --muted-foreground: oklch(0.556 0 0); /* 비활성·힌트 텍스트 */
+  --accent: oklch(0.97 0 0); /* 호버 등 강조 배경 */
+  --accent-foreground: oklch(0.205 0 0);
+
+  /* ── 시스템 ── */
+  --destructive: oklch(0.577 0.245 27.325); /* 삭제·위험 액션 */
+  --border: oklch(0.922 0 0); /* 기본 테두리 */
+  --input: oklch(0.922 0 0); /* 입력 필드 테두리 */
+  --ring: oklch(0.708 0 0); /* 포커스 링 */
+  --radius: 0.625rem; /* 기본 border-radius */
+
+  /* ── 차트 ── */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+
+  /* ── 사이드바 ── */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* ── 브랜드 Primary ── */
+  --primary: #2f457a; /* 주 브랜드 색상 */
+  --primary-foreground: #f5f5f5; /* primary 위 텍스트 */
+  --primary-light: #5c6bc0; /* 밝은 변형 */
+  --primary-shade: #263238; /* 어두운 변형 */
+  --primary-hover: #1976d20a; /* 호버 오버레이 */
+  --primary-selected: #1976d214; /* 선택 오버레이 */
+  --primary-focus: #1976d21f; /* 포커스 오버레이 */
+  --primary-focus-visible: #1976d24d; /* 키보드 포커스 오버레이 */
+  --primary-outlined-border: #1976d280; /* outlined 변형 테두리 */
+
+  /* ── 브랜드 Secondary ── */
+  --secondary: #ff7474; /* 보조 브랜드 색상 */
+  --secondary-foreground: #f5f5f5; /* secondary 위 텍스트 */
+  --secondary-light: #f48fb1; /* 밝은 변형 */
+  --secondary-shade: #c2185b; /* 어두운 변형 */
+  --secondary-hover: #9c27b00a; /* 호버 오버레이 */
+  --secondary-selected: #9c27b014; /* 선택 오버레이 */
+  --secondary-focus: #9c27b01f; /* 포커스 오버레이 */
+  --secondary-focus-visible: #9c27b04d; /* 키보드 포커스 오버레이 */
+  --secondary-outlined-border: #9c27b080; /* outlined 변형 테두리 */
+}
+
+.dark {
+  /* ── 기본 레이아웃 ── */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  /* ── 카드 / 팝오버 ── */
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* ── 보조 색상 ── */
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  /* ── 시스템 ── */
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  /* ── 차트 ── */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+
+  /* ── 사이드바 ── */
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  /* ── 브랜드 Primary ── */
+  --primary: #5d76b3; /* 다크 모드용 주 브랜드 색상 */
+  --primary-foreground: rgba(34, 34, 34, 0.87);
+  --primary-light: #e8eaf6;
+  --primary-shade: #78909c;
+  --primary-hover: #90caf914;
+  --primary-selected: #90caf929;
+  --primary-focus: #90caf91f;
+  --primary-focus-visible: #90caf94d;
+  --primary-outlined-border: #90caf980;
+
+  /* ── 브랜드 Secondary ── */
+  --secondary: #f48fb1; /* 다크 모드용 보조 브랜드 색상 */
+  --secondary-foreground: rgba(34, 34, 34, 0.87);
+  --secondary-light: #fce4ec;
+  --secondary-shade: #ec407a;
+  --secondary-hover: #ce93d814;
+  --secondary-selected: #ce93d829;
+  --secondary-focus: #ce93d81f;
+  --secondary-focus-visible: #ce93d84d;
+  --secondary-outlined-border: #ce93d880;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }
